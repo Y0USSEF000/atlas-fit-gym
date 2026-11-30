@@ -209,27 +209,98 @@
     .toast { position: fixed; bottom: 96px; left: 50%; transform: translate(-50%, 20px); background: var(--lime); color: #0d0f12; padding: 12px 22px; border-radius: 999px; font-weight: 600; opacity: 0; pointer-events: none; transition: .3s; z-index: 70; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    .mobile-only { display: none !important; }
+    @media (max-width: 640px) { .mobile-only { display: flex !important; } }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
     .reveal.in { opacity: 1; transform: none; }
 
-    @media (max-width: 960px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .bmi, .trial-grid, .contact { grid-template-columns: 1fr; }
-      .plan.featured { transform: none; }
-      .nav-links { position: fixed; inset: 70px 0 auto 0; background: var(--bg); flex-direction: column; padding: 24px 6%; gap: 18px; border-bottom: 1px solid var(--line); transform: translateY(-140%); transition: transform .3s; }
-      .nav-links.open { transform: none; }
-      .menu-btn { display: block; }
-      .nav .btn { display: none; }
+    /* ---------- Tablet ---------- */
+    @media (max-width: 1024px) {
+      section { padding: 80px 0; }
+      .nav-links { gap: 18px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      #plans { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .plan { padding: 28px 22px; }
     }
+    @media (max-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .bmi, .trial-grid, .contact { grid-template-columns: 1fr; gap: 32px; }
+      .plan.featured { transform: none; }
+      #plans { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+      header { position: sticky; }
+      .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 8px 6% 20px; gap: 0; border-bottom: 1px solid var(--line); box-shadow: 0 20px 40px rgba(0,0,0,.5); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: .25s; }
+      .nav-links.open { visibility: visible; opacity: 1; transform: none; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; color: var(--text); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .menu-btn { display: grid; place-items: center; width: 42px; height: 42px; }
+      .nav .btn { display: none; }
+      .hero { min-height: auto; padding: 90px 0 70px; }
+      .gallery { grid-template-rows: 200px 200px; }
+    }
+    /* ---------- Phone ---------- */
     @media (max-width: 640px) {
-      section { padding: 72px 0; }
-      .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .class-row { grid-template-columns: 80px 1fr; }
-      .class-row .spots, .class-row .btn { grid-column: 2; justify-self: start; }
-      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 140px 140px; }
-      .gallery img:first-child { grid-column: span 2; grid-row: auto; }
-      .hero-stats { gap: 26px; }
+      body { font-size: 15px; }
+      section { padding: 64px 0; }
+      .section-head { margin-bottom: 28px; }
+      h2 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+      .nav { height: 62px; }
+      .logo { font-size: 1.6rem; }
+      .lang button { padding: 6px 9px; }
+      .demo-bar { font-size: .74rem; padding: 5px 10px; }
+
+      .hero { padding: 64px 0 56px; background-position: 65% center; }
+      .hero h1 { font-size: clamp(3rem, 15vw, 4.2rem); }
+      .hero p.lead { font-size: 1rem; margin-bottom: 1.6em; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { justify-content: center; width: 100%; }
+      .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 40px; }
+      .hero-stats strong { font-size: 2.3rem; }
+      .marquee-track { font-size: 1.35rem; gap: 32px; }
+      .marquee-track span { gap: 32px; }
+
+      /* swipeable rows instead of very tall stacks */
+      .swipe { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -4vw; padding: 0 4vw 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .swipe::-webkit-scrollbar { display: none; }
+      .swipe > * { flex: 0 0 80%; scroll-snap-align: center; }
+      #programGrid .program { aspect-ratio: 3/4; }
+      #coachGrid > * { flex-basis: 64%; }
+      .swipe-hint { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; margin-top: 4px; }
+
+      .days { flex-wrap: nowrap; overflow-x: auto; margin-inline: -4vw; padding: 0 4vw 6px; scrollbar-width: none; }
+      .days::-webkit-scrollbar { display: none; }
+      .days button { flex: none; padding: 9px 16px; }
+      .class-row { grid-template-columns: 64px 1fr auto; grid-template-areas: "t info btn" "t spots btn"; gap: 2px 14px; padding: 14px 16px; }
+      .class-row time { grid-area: t; font-size: 1.4rem; }
+      .class-row > div { grid-area: info; }
+      .class-row .spots { grid-area: spots; font-size: .8rem; }
+      .class-row .btn { grid-area: btn; padding: .55em 1em; }
+
+      .billing { margin-bottom: 26px; }
+      .billing button { padding: 9px 16px; }
+      .plan { padding: 26px 22px; }
+      .price strong { font-size: 3rem; }
+      .plan ul { margin: 16px 0 22px; }
+
+      .bmi-box, .form { padding: 22px; }
       .scale { grid-template-columns: repeat(2, 1fr); }
+      .form .row2 { grid-template-columns: 1fr; gap: 0; }
+      .field input, .field select { padding: 13px 14px; font-size: 16px; } /* 16px stops iOS zoom */
+
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 120px 120px; gap: 10px; }
+      .gallery img:first-child { grid-column: span 2; grid-row: auto; }
+      .gallery { grid-template-rows: 190px 120px 120px; }
+
+      summary { font-size: .95rem; }
+      .map, .map iframe { min-height: 260px; }
+      .foot { flex-direction: column; align-items: flex-start; }
+      .wa-float { width: 52px; height: 52px; font-size: 1.6rem; bottom: 16px; inset-inline-end: 16px; }
+      footer { padding-bottom: 84px; }
+    }
+    @media (max-width: 360px) {
+      .container { width: 94%; }
+      .lang button { padding: 5px 7px; font-size: .72rem; }
+      .logo { font-size: 1.4rem; }
+      .class-row { grid-template-columns: 54px 1fr auto; padding: 12px; }
     }
     @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .reveal { opacity: 1; transform: none; } }
   </style>
@@ -253,7 +324,7 @@
         <button data-lang="fr" class="active">FR</button><button data-lang="ar">ع</button><button data-lang="en">EN</button>
       </div>
       <a href="#trial" class="btn btn-lime" data-i18n="nav_cta">Séance gratuite</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu"><i class="ri-menu-line"></i></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i class="ri-menu-line"></i></button>
     </div>
   </div>
 </header>
@@ -288,7 +359,8 @@
         <h2 data-i18n="prog_title">Un entraînement pour chaque objectif</h2>
         <p class="muted" data-i18n="prog_lead">Perte de poids, prise de masse ou simple forme : choisissez votre discipline, nos coachs s'occupent du reste.</p>
       </div>
-      <div class="grid grid-3" id="programGrid"></div>
+      <div class="grid grid-3 swipe" id="programGrid"></div>
+      <div class="swipe-hint mobile-only"><i class="ri-arrow-left-right-line"></i><span data-i18n="swipe">Faites glisser pour voir plus</span></div>
     </div>
   </section>
 
@@ -325,7 +397,8 @@
         <div class="eyebrow" data-i18n="coach_eyebrow">L'équipe</div>
         <h2 data-i18n="coach_title">Des coachs qui vous poussent plus loin</h2>
       </div>
-      <div class="grid grid-4" id="coachGrid"></div>
+      <div class="grid grid-4 swipe" id="coachGrid"></div>
+      <div class="swipe-hint mobile-only"><i class="ri-arrow-left-right-line"></i><span data-i18n="swipe">Faites glisser pour voir plus</span></div>
     </div>
   </section>
 
@@ -449,7 +522,7 @@ const U = (id, w = 800) => `https://images.unsplash.com/${id}?w=${w}&q=70&auto=f
 
 const T = {
   fr: {
-    demo: "Site de démonstration réalisé par Youssef Dahi — Atlas Fit est une salle fictive.", demo_link: "Voir le portfolio",
+    swipe: "Faites glisser pour voir plus", demo: "Site de démonstration réalisé par Youssef Dahi — Atlas Fit est une salle fictive.", demo_link: "Voir le portfolio",
     nav_programs: "Programmes", nav_schedule: "Planning", nav_pricing: "Tarifs", nav_coaches: "Coachs", nav_contact: "Contact", nav_cta: "Séance gratuite",
     hero_eyebrow: "Salle de sport · Salé", hero_title: 'Plus fort <span class="accent">chaque jour</span>',
     hero_lead: "Musculation, CrossFit, boxe et cours collectifs, avec des coachs diplômés qui suivent vos progrès. Ouvert 7j/7, de 6h à 23h.",
@@ -493,7 +566,7 @@ const T = {
     foot: "© 2026 Atlas Fit (démo). Site réalisé par Youssef Dahi.", title: "Atlas Fit — Salle de sport à Salé (démo)"
   },
   en: {
-    demo: "Demo website made by Youssef Dahi. Atlas Fit is a fictional gym.", demo_link: "See the portfolio",
+    swipe: "Swipe to see more", demo: "Demo website made by Youssef Dahi. Atlas Fit is a fictional gym.", demo_link: "See the portfolio",
     nav_programs: "Programs", nav_schedule: "Schedule", nav_pricing: "Pricing", nav_coaches: "Coaches", nav_contact: "Contact", nav_cta: "Free session",
     hero_eyebrow: "Gym · Salé", hero_title: 'Stronger <span class="accent">every day</span>',
     hero_lead: "Weights, CrossFit, boxing and group classes, with certified coaches who track your progress. Open 7 days a week, 6am to 11pm.",
@@ -537,7 +610,7 @@ const T = {
     foot: "© 2026 Atlas Fit (demo). Website by Youssef Dahi.", title: "Atlas Fit — Gym in Salé (demo)"
   },
   ar: {
-    demo: "موقع تجريبي من إنجاز يوسف الداحي — أطلس فيت نادٍ رياضي وهمي.", demo_link: "شاهد الأعمال",
+    swipe: "اسحب لرؤية المزيد", demo: "موقع تجريبي من إنجاز يوسف الداحي — أطلس فيت نادٍ رياضي وهمي.", demo_link: "شاهد الأعمال",
     nav_programs: "البرامج", nav_schedule: "الجدول", nav_pricing: "الأسعار", nav_coaches: "المدربون", nav_contact: "اتصل بنا", nav_cta: "حصة مجانية",
     hero_eyebrow: "نادي رياضي · سلا", hero_title: 'أقوى <span class="accent">كل يوم</span>',
     hero_lead: "كمال الأجسام، كروس فيت، ملاكمة وحصص جماعية، مع مدربين معتمدين يتابعون تقدمك. مفتوح طيلة أيام الأسبوع من 6 صباحاً إلى 11 ليلاً.",
@@ -665,8 +738,11 @@ function setLang(l) {
   try { localStorage.setItem("atlasfit-lang", l); } catch (e) {}
 }
 
+function closeMenu() { $("#navLinks").classList.remove("open"); const m = $("#menuBtn"); m.setAttribute("aria-expanded", "false"); m.innerHTML = '<i class="ri-menu-line"></i>'; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 document.addEventListener("click", e => {
   const b = e.target.closest("button, a");
+  if (!e.target.closest("header")) closeMenu();
   if (!b) return;
   if (b.dataset.lang) setLang(b.dataset.lang);
   if (b.dataset.day) { day = +b.dataset.day; renderDays(); renderClasses(); }
@@ -676,8 +752,8 @@ document.addEventListener("click", e => {
     openWA(t("wa_class")(name, t("days")[day], time)); toast(t("booked")(name));
   }
   if (b.dataset.plan) openWA(t("wa_plan")(b.dataset.plan));
-  if (b.id === "menuBtn") $("#navLinks").classList.toggle("open");
-  if (b.closest("#navLinks")) $("#navLinks").classList.remove("open");
+  if (b.id === "menuBtn") { const o = $("#navLinks").classList.toggle("open"); b.setAttribute("aria-expanded", o); b.innerHTML = o ? '<i class="ri-close-line"></i>' : '<i class="ri-menu-line"></i>'; return; }
+  if (b.closest("#navLinks")) closeMenu();
 });
 
 $("#bmiForm").addEventListener("submit", e => { e.preventDefault(); showBmi(); });
