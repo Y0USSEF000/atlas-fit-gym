@@ -209,6 +209,12 @@
     .toast { position: fixed; bottom: 96px; left: 50%; transform: translate(-50%, 20px); background: var(--lime); color: #0d0f12; padding: 12px 22px; border-radius: 999px; font-weight: 600; opacity: 0; pointer-events: none; transition: .3s; z-index: 70; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    /* dots under swipe rows */
+    .swipe-hint { align-items: center; color: var(--muted); font-size: .82rem; justify-content: space-between; margin-top: 10px; }
+    .hint-txt { display: flex; align-items: center; gap: 6px; }
+    .dots { display: flex; gap: 6px; }
+    .dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: #3a414b; cursor: pointer; transition: width .25s, background .25s; }
+    .dots button.on { width: 22px; background: var(--lime); }
     .mobile-only { display: none !important; }
     @media (max-width: 640px) { .mobile-only { display: flex !important; } }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
@@ -300,12 +306,6 @@
       footer { padding-bottom: 84px; }
     }
     @media (max-width: 640px) {
-      /* dots under swipe rows */
-      .swipe-hint { justify-content: space-between; margin-top: 10px; }
-      .hint-txt { display: flex; align-items: center; gap: 6px; }
-      .dots { display: flex; gap: 6px; }
-      .dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: #3a414b; cursor: pointer; transition: width .25s, background .25s; }
-      .dots button.on { width: 22px; background: var(--lime); }
 
       /* pricing as swipe row (tag needs room above) */
       #plans.swipe { padding-top: 18px; padding-bottom: 6px; max-width: none; }
@@ -846,6 +846,13 @@ function setupSwipes() {
 addEventListener("resize", () => { clearTimeout(setupSwipes.t); setupSwipes.t = setTimeout(setupSwipes, 200); });
 setLang(saved);
 requestAnimationFrame(setupSwipes);
+addEventListener("load", setupSwipes);
+// centre the "Most popular" plan the first time pricing comes into view
+new IntersectionObserver((es, o) => es.forEach(e => {
+  if (!e.isIntersecting) return; o.disconnect();
+  const p = $("#plans"), f = p.querySelector(".featured");
+  if (f && getComputedStyle(p).display === "flex") centreOn(p, f, true);
+}), { threshold: .2 }).observe($("#plans"));
 </script>
 </body>
 </html>
