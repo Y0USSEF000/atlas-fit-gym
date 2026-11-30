@@ -310,7 +310,7 @@
       /* pricing as swipe row (tag needs room above) */
       #plans.swipe { padding-top: 18px; padding-bottom: 6px; max-width: none; }
       #plans.swipe > * { flex-basis: 84%; }
-      #plans .plan.featured { transform: none; }
+      #plans .plan.featured { transform: none; order: -1; }
 
       /* gallery as swipe row */
       .gallery.swipe > img { flex: 0 0 78%; height: 240px; border-radius: 14px; }
@@ -826,7 +826,8 @@ function centreOn(row, el, smooth) {
 }
 function setupSwipe(row) {
   const hint = row.nextElementSibling; if (!hint || !hint.classList.contains("swipe-hint")) return;
-  const dots = hint.querySelector(".dots"), items = [...row.children];
+  const dots = hint.querySelector(".dots"), rtl = getComputedStyle(row).direction === "rtl";
+  const items = [...row.children].sort((a, b) => (a.getBoundingClientRect().left - b.getBoundingClientRect().left) * (rtl ? -1 : 1));
   dots.innerHTML = items.map((_, i) => `<button type="button" aria-label="${i + 1}"></button>`).join("");
   const mark = () => {
     const r = row.getBoundingClientRect(), mid = r.left + r.width / 2;
@@ -840,19 +841,12 @@ function setupSwipe(row) {
 }
 function setupSwipes() {
   document.querySelectorAll(".swipe").forEach(setupSwipe);
-  const plans = $("#plans"), feat = plans.querySelector(".featured");
-  if (feat && getComputedStyle(plans).display === "flex") centreOn(plans, feat, false);
 }
 addEventListener("resize", () => { clearTimeout(setupSwipes.t); setupSwipes.t = setTimeout(setupSwipes, 200); });
 setLang(saved);
 requestAnimationFrame(setupSwipes);
 addEventListener("load", setupSwipes);
-// centre the "Most popular" plan the first time pricing comes into view
-new IntersectionObserver((es, o) => es.forEach(e => {
-  if (!e.isIntersecting) return; o.disconnect();
-  const p = $("#plans"), f = p.querySelector(".featured");
-  if (f && getComputedStyle(p).display === "flex") centreOn(p, f, false);
-}), { threshold: .2 }).observe($("#plans"));
+
 </script>
 </body>
 </html>
