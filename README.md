@@ -2,7 +2,7 @@
 
 A demo website for a fictional gym in Salé, Morocco, built by **Youssef Dahi** to show what I can make for fitness businesses.
 
-**Live demo:** https://y0ussef000.github.io/atlas-fit-gym/
+**Live demo:** https://y0ussef000.github.io/atlas-fit-gym/  
 **Portfolio:** https://y0ussef000.github.io/My-Portfolio-development/
 
 ![Atlas Fit preview](screenshots/hero.png)
