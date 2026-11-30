@@ -851,7 +851,7 @@ addEventListener("load", setupSwipes);
 new IntersectionObserver((es, o) => es.forEach(e => {
   if (!e.isIntersecting) return; o.disconnect();
   const p = $("#plans"), f = p.querySelector(".featured");
-  if (f && getComputedStyle(p).display === "flex") centreOn(p, f, true);
+  if (f && getComputedStyle(p).display === "flex") centreOn(p, f, false);
 }), { threshold: .2 }).observe($("#plans"));
 </script>
 </body>
